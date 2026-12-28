@@ -1,0 +1,1 @@
+<?php require 'store.php';must_login();if($_SERVER['REQUEST_METHOD']==='POST'&&valid_token()){$id=(int)($_POST['id']??0);if(isset($properties[$id]))records('saved',function($r)use($id){$e=owner_id();$ids=$r[$e]??[];$r[$e]=array_values(array_unique([...$ids,$id]));return $r;});}header('Location:account.php?tab=saved');exit;

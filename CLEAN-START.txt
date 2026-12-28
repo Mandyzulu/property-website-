@@ -1,0 +1,28 @@
+CLEAN START — FOLLOW THESE STEPS
+
+1. Stop Apache in XAMPP.
+2. Rename C:\xampp\htdocs\kasi-home to kasi-home-backup.
+   This keeps the old installation safe but prevents its data mixing with this version.
+3. Extract this ZIP and place its kasi-home folder in C:\xampp\htdocs\.
+4. Start Apache.
+5. Close old website tabs. Use a private/incognito browser window for this fresh test
+   so previous client/admin session cookies are not reused.
+
+Client website: http://localhost/kasi-home/
+Admin login: http://localhost/kasi-home/admin/
+Admin email: khumo@gmail.come
+Admin password: khumo1234567
+
+No client accounts, requests, favourites or activity history are included.
+The four starting property listings and website images/videos remain.
+
+TEST
+A. Create a new client account on the client website.
+B. Request a future viewing or submit a selling/contact enquiry while signed in.
+C. Open the admin link in a second tab and sign in with the administrator credentials.
+D. Find the new request, update its status and add a response.
+E. Return to My Viewings/My Enquiries; the client sees the update on refresh
+   or within approximately 15 seconds while that page is open.
+
+IMPORTANT: For a clean start, do not copy the old data folder into this installation.
+PHP and browser functionality must be checked in XAMPP.

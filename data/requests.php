@@ -1,0 +1,2 @@
+<?php exit; ?>
+[{"ref":"VIE-261014-A25403","kind":"viewing","owner":"mandyzulu04@gmail.com","name":"mandy zulu","email":"mandyzulu04@gmail.com","phone":"123456791","message":"","created":"2026-10-14T23:46:37+02:00","status":"Pending","property_title":"Make it your own.","property":"2","date":"2026-10-16","time":"09:00","people":"1","response":"","updated":"2026-10-14T23:53:19+02:00","updated_by":"khumo@gmail.come"}]

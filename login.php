@@ -1,0 +1,14 @@
+<?php
+require __DIR__.'/auth.php'; $error='';
+if ($_SERVER['REQUEST_METHOD']==='POST') {
+ $email=strtolower(trim((string)($_POST['email']??'')));$password=(string)($_POST['password']??'');$user=null;
+ if(!valid_token()){$error='Please return to the homepage and try again.';}
+ else {
+  if(filter_var($email,FILTER_VALIDATE_EMAIL)&&strlen($password)<=72){try{$handle=fopen(users_file(),'c+');if(!$handle||!flock($handle,LOCK_SH))throw new RuntimeException();$users=load_users($handle);flock($handle,LOCK_UN);fclose($handle);$user=$users[$email]??null;}catch(Throwable $e){$user=null;}}
+  if($user&&password_verify($password,$user['hash'])){session_regenerate_id(true);$_SESSION['client']=$user['name'];$_SESSION['email']=$email;$_SESSION['csrf']=bin2hex(random_bytes(32));$target=$_SESSION['return_to']??'account.php';unset($_SESSION['return_to']);header('Location: '.$target);exit;}
+  $error='The email address or password is incorrect.';
+ }
+}
+$confirm=false;
+?>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sign in | Kasi & Suburb Restorations</title><link rel="stylesheet" href="assets/style.css?v=8"></head><body><main class="wrap" style="padding-top:70px"><p class="eyebrow">CLIENT LOGIN</p><h1 style="font-size:45px"><?= $confirm?'Welcome back.':'Let’s get you signed in.' ?></h1><?php if($confirm): ?><p>Continue as <?= escape($_SESSION['pending_client']) ?>.</p><form method="post"><input type="hidden" name="csrf" value="<?= escape($_SESSION['csrf']) ?>"><button class="button primary" name="confirm_login" value="1">Continue to your account →</button></form><?php else: ?><p role="alert"><?= escape($error ?: 'Sign in from the homepage, or create your account.') ?></p><?php endif; ?><p><a href="index.php#login">Back to sign in</a> · <a href="signup.php">Create an account</a></p></main><a class="whatsapp-float" href="https://wa.me/27624183702" target="_blank" rel="noopener noreferrer" aria-label="Chat with Kasi and Suburb Restorations on WhatsApp" title="Chat on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16 3a12 12 0 0 0-10.3 18.15L4 28l7.03-1.64A12 12 0 1 0 16 3zm0 2.3a9.7 9.7 0 1 1-4.48 18.3l-.4-.2-3.9.91.96-3.77-.25-.4A9.7 9.7 0 0 1 16 5.3z"/><path fill="currentColor" d="M12.3 9.8c-.25-.6-.5-.62-.74-.63h-.63c-.23 0-.61.08-.92.42-.32.34-1.2 1.17-1.2 2.86s1.23 3.32 1.4 3.55c.17.23 2.4 3.67 5.82 5.15.81.35 1.45.56 1.95.72.82.26 1.57.23 2.16.14.66-.1 2.03-.83 2.32-1.63.29-.8.29-1.49.2-1.63-.08-.14-.31-.23-.66-.4-.35-.17-2.04-1.01-2.35-1.13-.32-.11-.55-.17-.78.17-.23.35-.89 1.13-1.1 1.36-.2.23-.4.26-.75.09-.35-.18-1.47-.54-2.8-1.73-1.04-.93-1.74-2.08-1.94-2.43-.2-.34-.02-.53.15-.7.16-.16.35-.4.52-.6.17-.2.23-.34.34-.57.12-.23.06-.43-.03-.6-.08-.17-.75-1.85-1.06-2.51z"/></svg><span class="whatsapp-label">Chat with us</span></a></body></html>

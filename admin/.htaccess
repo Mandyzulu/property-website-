@@ -1,0 +1,4 @@
+DirectoryIndex index.php
+<Files "credentials.php">
+Require all denied
+</Files>
